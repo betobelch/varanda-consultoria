@@ -1,0 +1,77 @@
+{
+  "prefixo": "varanda",
+  "roteiros": [
+    { "nome": "01-inicio-primeira-visita", "url": "/", "consentimento": false, "inteira": false },
+    { "nome": "02-inicio", "url": "/" },
+    { "nome": "03-servicos", "url": "/servicos" },
+    { "nome": "04-sobre", "url": "/sobre" },
+    { "nome": "05-contato", "url": "/contato" },
+    { "nome": "06-evento", "url": "/eventos/futuro-da-hotelaria-independente" },
+    {
+      "nome": "07-evento-inscricao-confirmada",
+      "url": "/eventos/futuro-da-hotelaria-independente?utm_source=instagram&utm_medium=social&utm_campaign=encontro-2027",
+      "inteira": false,
+      "acoes": [
+        "(() => { const f = document.querySelector('form[data-formulario=\"evento\"]'); const set = (n, v) => { const c = f.querySelector(`[name=\"${n}\"]`); c.value = v; c.dispatchEvent(new Event('input', { bubbles: true })); }; set('nome', 'Marina Costa'); set('email', 'marina@pousada.example'); set('whatsapp', '48999990000'); set('hotel', 'Pousada Exemplo'); set('cidade', 'Garopaba'); f.querySelector('[value=\"presencial\"]').click(); f.querySelector('[name=\"consentimento\"]').click(); f.requestSubmit(); return true; })()",
+        "(() => { const s = document.querySelector('form[data-formulario=\"evento\"] .formulario__status'); window.scrollTo(0, s.getBoundingClientRect().top + scrollY - innerHeight + s.offsetHeight + 40); return true; })()"
+      ]
+    },
+    {
+      "nome": "08-contato-validacao",
+      "url": "/contato",
+      "inteira": false,
+      "acoes": [
+        "(() => { const f = document.querySelector('form[data-formulario=\"contato\"]'); f.querySelector('[name=\"email\"]').value = 'marina@'; f.querySelector('[name=\"whatsapp\"]').value = '(48) 9999'; f.requestSubmit(); window.scrollTo(0, f.getBoundingClientRect().top + scrollY - 90); return true; })()"
+      ]
+    },
+    { "nome": "09-bastidores-proposta", "url": "/?bastidores=proposta", "inteira": false },
+    { "nome": "10-bastidores-dados-evento", "url": "/eventos/futuro-da-hotelaria-independente?bastidores=dados", "inteira": false },
+    {
+      "nome": "11-bastidores-medicao",
+      "url": "/eventos/futuro-da-hotelaria-independente?utm_source=instagram&utm_medium=social&utm_campaign=encontro-2027&utm_content=stories-dia-1",
+      "inteira": false,
+      "acoes": [
+        "(() => { const f = document.querySelector('form[data-formulario=\"evento\"]'); const set = (n, v) => { const c = f.querySelector(`[name=\"${n}\"]`); c.value = v; c.dispatchEvent(new Event('input', { bubbles: true })); }; set('nome', 'Marina Costa'); set('email', 'marina@pousada.example'); set('whatsapp', '48999990000'); f.querySelector('[value=\"online\"]').click(); f.querySelector('[name=\"consentimento\"]').click(); f.requestSubmit(); window.abrirBastidores('medicao'); return true; })()"
+      ]
+    }
+  ],
+  "verificacoes": [
+    {
+      "nome": "UTM do Instagram segue com a inscrição (GA4 sign_up + Meta CompleteRegistration)",
+      "url": "/eventos/futuro-da-hotelaria-independente?utm_source=instagram&utm_medium=social&utm_campaign=encontro-2027",
+      "acoes": ["(() => { const f = document.querySelector('form[data-formulario=\"evento\"]'); f.nome.value = 'Ana'; f.email.value = 'ana@x.example'; f.whatsapp.value = '(48) 99999-0000'; f.querySelector('[value=\"online\"]').click(); f.consentimento.click(); f.requestSubmit(); return true; })()"],
+      "confere": "window.registroMedicao.some((r) => r.canal === 'ga' && r.nome === 'sign_up' && r.dados.origem === 'instagram' && r.dados.campanha === 'encontro-2027') && window.registroMedicao.some((r) => r.canal === 'meta' && r.nome === 'CompleteRegistration')"
+    },
+    {
+      "nome": "Campos ocultos de UTM preenchidos no envio",
+      "url": "/contato?utm_source=newsletter&utm_medium=email&utm_campaign=dezembro",
+      "acoes": ["(() => { const f = document.querySelector('form[data-formulario=\"contato\"]'); f.addEventListener('submit', () => { window.__utm = f.utm_source.value + '|' + f.utm_campaign.value; }, true); f.nome.value = 'Ana'; f.email.value = 'ana@x.example'; f.hotel.value = 'Hotel X'; f.consentimento.click(); f.requestSubmit(); return true; })()"],
+      "confere": "JSON.parse(localStorage.getItem('varanda.envios')).at(-1).origem === 'newsletter' && window.registroMedicao.some((r) => r.nome === 'generate_lead' && r.dados.campanha === 'dezembro')"
+    },
+    {
+      "nome": "Sem consentimento, nada vai para GA4 ou Meta",
+      "url": "/eventos/futuro-da-hotelaria-independente",
+      "consentimento": false,
+      "acoes": ["(() => { const f = document.querySelector('form[data-formulario=\"evento\"]'); f.nome.value = 'Ana'; f.email.value = 'ana@x.example'; f.whatsapp.value = '(48) 99999-0000'; f.querySelector('[value=\"online\"]').click(); f.consentimento.click(); f.requestSubmit(); return true; })()"],
+      "confere": "!window.registroMedicao.some((r) => r.canal !== 'sis') && !!document.querySelector('.consentimento') && !document.querySelector('script[src*=\"googletagmanager\"]')"
+    },
+    {
+      "nome": "Validação impede envio incompleto",
+      "url": "/contato",
+      "acoes": ["document.querySelector('form[data-formulario=\"contato\"]').requestSubmit(); true"],
+      "confere": "document.querySelectorAll('[aria-invalid=\"true\"]').length === 4 && !window.registroMedicao.some((r) => r.nome === 'generate_lead')"
+    },
+    {
+      "nome": "Telefone formatado enquanto digita",
+      "url": "/contato",
+      "acoes": ["(() => { const c = document.getElementById('c-whats'); c.value = '48999990000'; c.dispatchEvent(new Event('input', { bubbles: true })); return true; })()"],
+      "confere": "document.getElementById('c-whats').value === '(48) 99999-0000'"
+    },
+    {
+      "nome": "Painel lê os 4 blocos JSON-LD do evento, todos válidos",
+      "url": "/eventos/futuro-da-hotelaria-independente",
+      "acoes": ["window.abrirBastidores('dados'); true"],
+      "confere": "document.querySelectorAll('.bastidores__bloco').length === 4 && !document.querySelector('.bastidores__aviso') && document.querySelectorAll('.bastidores__checagens li.falha').length === 0"
+    }
+  ]
+}

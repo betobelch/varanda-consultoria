@@ -1,0 +1,3 @@
+// Publicação no Cloudflare Workers (arquivos estáticos). Antes: node gerar.mjs
+{ "name": "varanda-consultoria", "compatibility_date": "2026-10-11", "workers_dev": true,
+  "assets": { "directory": "./public", "not_found_handling": "404-page" } }

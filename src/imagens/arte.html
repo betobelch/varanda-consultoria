@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Arte</title>
+<!-- Modelo das imagens do site (logo e compartilhamento). Renderizado por ferramentas/imagens.mjs. -->
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 100vw; height: 100vh; overflow: hidden; }
+  body { font-family: "Segoe UI", system-ui, sans-serif; background: #1e3a33; color: #fff; }
+  .serif { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; }
+  .logo { display: grid; place-items: center; height: 100%; background: #1e3a33; }
+  .logo svg { width: 70vmin; height: 70vmin; }
+  .arte { position: relative; height: 100%; padding: 7vmin 8vmin; display: flex; flex-direction: column; justify-content: space-between;
+    background: radial-gradient(circle at 88% 12%, rgb(232 149 111 / .45), transparent 38%), radial-gradient(circle at 0% 100%, rgb(62 107 92 / .7), transparent 45%), #1e3a33; overflow: hidden; }
+  .arte .arco { position: absolute; right: -6vmin; bottom: -4vmin; width: 56vmin; height: 70vmin; border: 3.2vmin solid rgb(243 236 224 / .12); border-bottom: 0; border-radius: 28vmin 28vmin 0 0; }
+  .topo { display: flex; align-items: center; gap: 2.4vmin; font-size: 4.4vmin; font-weight: 600; }
+  .topo svg { width: 9vmin; height: 9vmin; }
+  .topo small { display: block; font-size: 2.3vmin; letter-spacing: .18em; text-transform: uppercase; color: #dbe7e1; font-weight: 600; }
+  .selo { display: inline-block; font-size: 2.6vmin; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: #e8956f; margin-bottom: 2.4vmin; }
+  h1 { font-size: 8.4vmin; line-height: 1.08; font-weight: 600; max-width: 15em; }
+  .vertical h1 { font-size: 7.4vmin; }
+  .rodape { display: flex; flex-wrap: wrap; gap: 2vmin 5vmin; font-size: 3.2vmin; color: #dbe7e1; }
+  .rodape b { color: #fff; }
+</style>
+</head>
+<body>
+<script>
+  const tipo = new URLSearchParams(location.search).get('tipo') || 'compartilhar';
+  const simbolo = '<svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#1e3a33"/><path d="M9 25V15.5a7 7 0 0 1 14 0V25" fill="none" stroke="#f3ece0" stroke-width="2.6"/><path d="M5.5 25h21" stroke="#d9774b" stroke-width="2.6" stroke-linecap="round"/></svg>';
+  const topo = `<div class="topo">${simbolo.replace('fill="#1e3a33"', 'fill="#24463d"')}<div class="serif">Varanda<small>Consultoria Hoteleira</small></div></div>`;
+  const vertical = innerHeight / innerWidth > 0.7 ? ' vertical' : '';
+  if (tipo === 'logo') {
+    document.body.innerHTML = `<div class="logo">${simbolo.replace('<rect width="32" height="32" rx="8" fill="#1e3a33"/>', '')}</div>`;
+  } else if (tipo === 'evento') {
+    document.body.innerHTML = `<div class="arte${vertical}"><span class="arco"></span>${topo}
+      <div><span class="selo">Evento gratuito · presencial e online</span><h1 class="serif">Encontro Varanda 2027: a hotelaria independente tem futuro?</h1></div>
+      <div class="rodape"><span><b>18 de março de 2027</b> · 14h às 18h</span><span>Florianópolis/SC e ao vivo</span></div></div>`;
+  } else {
+    document.body.innerHTML = `<div class="arte${vertical}"><span class="arco"></span>${topo}
+      <div><span class="selo">Consultoria hoteleira desde 2014</span><h1 class="serif">Mais reservas diretas para hotéis e pousadas independentes</h1></div>
+      <div class="rodape"><span>Gestão de receita</span><span>Distribuição online</span><span>Marketing</span><span>Treinamento</span></div></div>`;
+  }
+</script>
+</body>
+</html>
