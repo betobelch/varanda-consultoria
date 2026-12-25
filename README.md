@@ -1,67 +1,84 @@
-# Varanda Consultoria Hoteleira (site demonstrativo de SEO técnico)
+<div align="center">
 
-Site de portfólio que mostra, funcionando, os itens de uma proposta de otimização para Google e para respostas de IAs: FAQ com dados estruturados, dados institucionais em JSON-LD, página de evento com inscrição e marcação Event, sitemap, medição com GA4 + Pixel da Meta + UTM, correção de dados inconsistentes e validação.
+# Varanda Consultoria Hoteleira
 
-> ⚠️ **Empresa fictícia.** A consultoria, as pessoas, os telefones (`90000-0000`), os e-mails (`.example`) e o endereço são inventados. Os formulários não enviam nada: os dados ficam só no navegador de quem testa.
+**Site demonstrativo de uma consultoria hoteleira fictícia, com página de evento, inscrição e SEO técnico.**
 
-## O que a demo comprova
+![Node.js](https://img.shields.io/badge/Node.js-22+-1f3a33) ![JavaScript](https://img.shields.io/badge/JavaScript-sem_framework-6b7058) ![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-b4532a)
 
-| Item da proposta | Onde ver |
-|---|---|
-| FAQ com dados estruturados em 4 páginas | Início, Serviços, Sobre e Contato. O texto visível e o JSON-LD `FAQPage` saem do mesmo dado (`src/paginas.mjs`), então nunca divergem. |
-| Organization + ProfessionalService em todo o site | Bloco único com `@id`, em todas as páginas (`src/layout.mjs` → `schemaInstitucional`). |
-| Página do evento com inscrição e Event | `/eventos/futuro-da-hotelaria-independente`: data com fuso, local presencial + online, `Offer` gratuita, organizador, imagens 16:9, 4:3 e 1:1. |
-| Sitemap e robots.txt | Gerados da lista de páginas por `gerar.mjs`. |
-| GA4 + Pixel da Meta com UTM | `js/site.js`: Consent Mode v2, nada carrega antes do “Aceitar”; UTMs gravadas (primeiro toque por 30 dias, último toque na sessão) e enviadas em campos ocultos dos formulários; eventos `form_start`, `generate_lead`, `sign_up`, `contact`, `cta_click` e Meta `Lead` / `CompleteRegistration`. |
-| Dados institucionais consistentes | `src/dados.mjs` é a fonte única (fundação, telefone, endereço). O validador reprova se o JSON-LD divergir do texto visível ou de outra página. |
-| Validação | `ferramentas/validar.mjs` (offline) + botão “Testar no Google” no painel, que abre o Teste de pesquisa aprimorada com a URL da página. |
-| Respostas de IAs | `llms.txt`, “Em resumo” no início das seções e respostas completas no FAQ. |
+Português · [English](README.en.md) · [Ver o site](https://varanda-consultoria.bittracos.workers.dev)
 
-**Painel “Bastidores do SEO”** (botão no canto inferior esquerdo): mostra ao cliente a lista acima, os blocos JSON-LD da página com checagens e código, os eventos de medição em tempo real, a origem (UTM) gravada e um gerador de links com UTM. É recurso só da demonstração.
+![Página inicial: título “Mais reservas diretas para hotéis e pousadas independentes” e um exemplo do relatório de diagnóstico](docs/inicio.webp)
 
-### Duas ressalvas honestas para o cliente
+</div>
 
-- Desde agosto de 2023 o Google mostra o FAQ como resultado em destaque apenas para sites de governo e de saúde. A marcação continua válida e ajuda buscadores e IAs a entender o conteúdo, mas não garante o “acordeão” na busca.
-- Em modo `demonstracao`, GA4 e Pixel não são carregados: os eventos só aparecem no painel. Para produção, troque os IDs em `src/dados.mjs` e mude `medicao.modo` para `producao`.
+A consultoria, as pessoas, os números, os telefones (`90000-0000`), os e-mails (`.example`) e o endereço são inventados. Os formulários não enviam nada: os dados ficam só no navegador de quem testa.
 
-## Como usar
+## O problema
 
-Precisa só do [Node.js](https://nodejs.org) 22 ou mais novo. Não há dependências.
+Uma consultoria vende algo que não se vê, então o site precisa mostrar o que o cliente recebe. E, quando ela divulga um evento, precisa saber qual campanha trouxe cada inscrição, com dados que os buscadores também consigam ler.
+
+## A solução
+
+- **O serviço à vista:** a página inicial traz um exemplo do relatório de diagnóstico, com dados fictícios e identificado como exemplo.
+- **Página de evento com inscrição:** marcação `Event` com fuso horário, participação presencial e online e oferta gratuita.
+- **Origem de cada inscrição:** a campanha (UTM) segue em campos ocultos do formulário. GA4 e Pixel da Meta só carregam depois do “Aceitar”.
+- **Dados sem divergência:** telefone, endereço e ano de fundação saem de um arquivo só, e o validador reprova se o JSON-LD divergir do texto visível.
+- **FAQ em quatro páginas**, com `FAQPage` gerado do mesmo texto, e `llms.txt` para assistentes de IA.
+- **Painel “Bastidores do SEO”:** mostra, dentro do site, os blocos JSON-LD da página, os eventos de medição e um gerador de links com UTM. É recurso só da demonstração.
+
+| ![Página do evento](docs/evento.webp) | ![Inscrição no evento](docs/inscricao.webp) |
+| --- | --- |
+| ![Painel Bastidores do SEO](docs/bastidores.webp) | ![Três telas no celular](docs/celular.webp) |
+
+## Tecnologias
+
+Node.js sem dependências (gerador estático), HTML, CSS e JavaScript sem framework, JSON-LD (schema.org) e Cloudflare Workers (arquivos estáticos). Fontes Newsreader e Instrument Sans, hospedadas no próprio site.
+
+## Resultado
+
+Medido em 25/12/2026, no computador de desenvolvimento:
+
+- 7 páginas, 20 blocos JSON-LD e 6 endereços no sitemap, sem erros no validador do projeto.
+- 7 de 7 testes de fluxo aprovados: inscrição com UTM, consentimento, validação, painel e página 404.
+- Contraste WCAG AA nos 528 textos medidos.
+- Nenhuma página com rolagem lateral entre 320 e 1600 px.
+
+Uma ressalva: desde 2023 o Google mostra FAQ em destaque só para sites de governo e de saúde. A marcação ajuda buscadores e IAs a entender o conteúdo, mas não garante o destaque.
+
+## Como rodar
+
+Precisa só do [Node.js](https://nodejs.org) 22 ou mais novo. Não há nada para instalar.
 
 ```bash
 node gerar.mjs                 # gera o site em public/
 node servidor.mjs              # abre em http://localhost:8080
 node ferramentas/validar.mjs   # auditoria de SEO técnico
-node ferramentas/capturas.mjs  # capturas em capturas/ + testes do fluxo (usa Edge ou Chrome)
+node ferramentas/capturas.mjs  # capturas + testes do fluxo (usa Edge ou Chrome)
 node ferramentas/imagens.mjs   # refaz logo e imagens de compartilhamento
 ```
 
-Roteiro sugerido para apresentar: abra a página do evento com `?utm_source=instagram&utm_medium=social&utm_campaign=encontro-2027`, aceite os cookies, faça a inscrição e abra **Bastidores → Medição e UTM**: a inscrição aparece com a origem “instagram”. Depois, **Dados estruturados** mostra os 4 blocos válidos.
+Para ver o fluxo completo: abra a página do evento com `?utm_source=instagram&utm_medium=social&utm_campaign=encontro-2027`, aceite os cookies, faça a inscrição e abra **Bastidores → Medição e UTM**.
 
-## No WordPress
-
-| Aqui | No WordPress |
-|---|---|
-| `src/dados.mjs` | Configurações do Rank Math/Yoast (Organização, Local SEO) ou opções do tema |
-| `faq()` em `src/layout.mjs` | Bloco de FAQ do Rank Math/Yoast, ou bloco personalizado que gera o mesmo JSON-LD |
-| Bloco `Event` | Campos do evento (ACF) + JSON-LD no template, ou plugin de eventos com schema |
-| Formulários com UTM | Contact Form 7 / WPForms / Gravity Forms com campos ocultos preenchidos pelo mesmo script |
-| `js/site.js` (GA4 + Pixel) | Google Site Kit ou GTM + plugin de consentimento (Complianz, CookieYes) |
-| `sitemap.xml` | Sitemap do Rank Math/Yoast, enviado ao Search Console |
-
-## Publicação
-
-O site é estático (`public/`). Há um `wrangler.jsonc` pronto para Cloudflare Workers (`node gerar.mjs` e depois `npx wrangler deploy`). O endereço público está em `SITE.url` (`src/dados.mjs`) e entra no canonical, no sitemap e no JSON-LD: troque se publicar em outro domínio.
+Os dados ficam em `src/dados.mjs`. Para produção, troque os IDs de medição, mude `medicao.modo` para `producao`, ajuste `SITE.url` e ligue os formulários a um serviço de envio. Publicação: `node gerar.mjs` e `npx wrangler deploy`.
 
 ## Estrutura
 
-```
+```text
 gerar.mjs            gera public/ (páginas, sitemap, robots, llms.txt)
 servidor.mjs         servidor local
-src/dados.mjs        dados institucionais, serviços, equipe e evento
+src/dados.mjs        dados do negócio
 src/layout.mjs       head, cabeçalho, rodapé, FAQ e JSON-LD
 src/paginas.mjs      conteúdo das páginas e lista do painel
-src/estaticos/       CSS, JS, imagens, favicon e _headers
-src/imagens/         modelo HTML das imagens geradas
-ferramentas/         validador, capturas, gerador de imagens
+src/estaticos/       CSS, JS, fontes, imagens e _headers
+src/imagens/         modelo das imagens geradas
+ferramentas/         validador, capturas e gerador de imagens
 ```
+
+## Licença
+
+Código sob a licença [MIT](LICENSE). As fontes têm licença própria (SIL OFL), em `src/estaticos/fontes/`.
+
+---
+
+Feito por **Roberto Belchior** · [Bit & Traço](https://any.bittracos.workers.dev)
