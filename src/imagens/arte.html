@@ -5,22 +5,24 @@
 <title>Arte</title>
 <!-- Modelo das imagens do site (logo e compartilhamento). Renderizado por ferramentas/imagens.mjs. -->
 <style>
+  @font-face { font-family: 'Newsreader'; src: url('/estaticos/fontes/newsreader.woff2') format('woff2'); font-weight: 200 800; }
+  @font-face { font-family: 'Instrument Sans'; src: url('/estaticos/fontes/instrument-sans.woff2') format('woff2'); font-weight: 400 700; }
   * { box-sizing: border-box; margin: 0; }
   html, body { width: 100vw; height: 100vh; overflow: hidden; }
-  body { font-family: "Segoe UI", system-ui, sans-serif; background: #1e3a33; color: #fff; }
-  .serif { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; }
+  body { font-family: 'Instrument Sans', system-ui, sans-serif; background: #1e3a33; color: #fff; }
+  .serif { font-family: 'Newsreader', Georgia, serif; }
   .logo { display: grid; place-items: center; height: 100%; background: #1e3a33; }
   .logo svg { width: 70vmin; height: 70vmin; }
   .arte { position: relative; height: 100%; padding: 7vmin 8vmin; display: flex; flex-direction: column; justify-content: space-between;
-    background: radial-gradient(circle at 88% 12%, rgb(232 149 111 / .45), transparent 38%), radial-gradient(circle at 0% 100%, rgb(62 107 92 / .7), transparent 45%), #1e3a33; overflow: hidden; }
-  .arte .arco { position: absolute; right: -6vmin; bottom: -4vmin; width: 56vmin; height: 70vmin; border: 3.2vmin solid rgb(243 236 224 / .12); border-bottom: 0; border-radius: 28vmin 28vmin 0 0; }
+    background: #1e3a33; overflow: hidden; }
+  .arte .arco { position: absolute; right: -6vmin; bottom: -4vmin; width: 56vmin; height: 70vmin; background: #b8532d; border-radius: 28vmin 28vmin 0 0; }
   .topo { display: flex; align-items: center; gap: 2.4vmin; font-size: 4.4vmin; font-weight: 600; }
   .topo svg { width: 9vmin; height: 9vmin; }
-  .topo small { display: block; font-size: 2.3vmin; letter-spacing: .18em; text-transform: uppercase; color: #dbe7e1; font-weight: 600; }
-  .selo { display: inline-block; font-size: 2.6vmin; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: #e8956f; margin-bottom: 2.4vmin; }
-  h1 { font-size: 8.4vmin; line-height: 1.08; font-weight: 600; max-width: 15em; }
+  .topo small { display: block; font-size: 2.6vmin; font-family: 'Instrument Sans', sans-serif; color: #dbe7e1; font-weight: 600; }
+  .selo { display: inline-block; font-size: 3.4vmin; color: #e8b59b; margin-bottom: 2.4vmin; }
+  h1 { font-size: 8.4vmin; line-height: 1.06; font-weight: 500; letter-spacing: -.02em; max-width: 11em; position: relative; text-wrap: balance; }
   .vertical h1 { font-size: 7.4vmin; }
-  .rodape { display: flex; flex-wrap: wrap; gap: 2vmin 5vmin; font-size: 3.2vmin; color: #dbe7e1; }
+  .rodape { position: relative; max-width: 62%; display: flex; flex-wrap: wrap; gap: 2vmin 5vmin; font-size: 3.2vmin; color: #dbe7e1; }
   .rodape b { color: #fff; }
 </style>
 </head>
@@ -34,7 +36,7 @@
     document.body.innerHTML = `<div class="logo">${simbolo.replace('<rect width="32" height="32" rx="8" fill="#1e3a33"/>', '')}</div>`;
   } else if (tipo === 'evento') {
     document.body.innerHTML = `<div class="arte${vertical}"><span class="arco"></span>${topo}
-      <div><span class="selo">Evento gratuito · presencial e online</span><h1 class="serif">Encontro Varanda 2027: a hotelaria independente tem futuro?</h1></div>
+      <div><span class="selo">Evento gratuito, presencial e online</span><h1 class="serif">Encontro Varanda 2027: a hotelaria independente tem futuro?</h1></div>
       <div class="rodape"><span><b>18 de março de 2027</b> · 14h às 18h</span><span>Florianópolis/SC e ao vivo</span></div></div>`;
   } else {
     document.body.innerHTML = `<div class="arte${vertical}"><span class="arco"></span>${topo}

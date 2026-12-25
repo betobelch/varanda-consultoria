@@ -105,21 +105,31 @@ const FAQ_EVENTO = [
 
 /* ---------- Partes reutilizadas ---------- */
 
-const ilustracaoVaranda = `
-<svg class="heroi__ilustracao" viewBox="0 0 480 420" role="img" aria-label="Ilustração da fachada de uma pousada com varanda e rede">
-  <circle cx="372" cy="104" r="54" fill="#eaa985"/>
-  <path d="M52 400V206L240 98l188 108v194Z" fill="#fffaf1"/>
-  <path d="M26 214 240 90l214 124" fill="none" stroke="#1e3a33" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="240" cy="190" r="22" fill="none" stroke="#1e3a33" stroke-width="4"/>
-  <path d="M240 168v44M218 190h44" stroke="#1e3a33" stroke-width="3"/>
-  <path d="M84 400V300a38 38 0 0 1 76 0v100ZM202 400V300a38 38 0 0 1 76 0v100ZM320 400V300a38 38 0 0 1 76 0v100Z" fill="#1e3a33"/>
-  <path d="M206 330q34 44 68 0" fill="none" stroke="#d9774b" stroke-width="7" stroke-linecap="round"/>
-  <path d="M206 330q34 34 68 0" fill="none" stroke="#f3ece0" stroke-width="2" stroke-dasharray="3 6"/>
-  <path d="M60 252h360" stroke="#1e3a33" stroke-width="4"/>
-  <path d="M56 400h368" stroke="#1e3a33" stroke-width="5"/>
-  <g fill="#3e6b5c"><circle cx="30" cy="364" r="22"/><circle cx="50" cy="340" r="18"/><circle cx="446" cy="360" r="24"/><circle cx="428" cy="336" r="16"/></g>
-  <path d="M18 400h50l-6-28H24ZM414 400h52l-6-28h-40Z" fill="#d9774b"/>
-</svg>`;
+// Exemplo do relatório que o cliente recebe no diagnóstico. Hotel e números fictícios, e a página diz isso.
+const CANAIS = [
+  { nome: 'Agências online', parte: 64 },
+  { nome: 'WhatsApp e telefone', parte: 22 },
+  { nome: 'Site do hotel', parte: 14, destaque: true },
+];
+
+const relatorio = `
+<figure class="relatorio">
+  <div class="relatorio__folha">
+    <p class="relatorio__titulo">Diagnóstico de vendas</p>
+    <p class="relatorio__hotel">Pousada de 22 quartos, últimos 12 meses</p>
+    <p class="relatorio__secao">De onde vêm as reservas</p>
+    <dl class="canais">
+      ${CANAIS.map((c) => `<div class="canal${c.destaque ? ' canal--destaque' : ''}"><dt>${c.nome}</dt><dd>${c.parte}%</dd><svg class="canal__barra" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect width="${c.parte}" height="8"/></svg></div>`).join('')}
+    </dl>
+    <p class="relatorio__secao">O que fazer primeiro</p>
+    <ol class="relatorio__acoes">
+      <li>Mostrar o preço no site em dois cliques</li>
+      <li>Responder orçamentos no WhatsApp com roteiro</li>
+      <li>Rever a tarifa das datas de feriado</li>
+    </ol>
+  </div>
+  <figcaption>Exemplo ilustrativo do relatório, com dados fictícios</figcaption>
+</figure>`;
 
 const ctaFinal = (titulo = 'Vamos conversar sobre o seu hotel?') => `
 <section class="cta-final">
@@ -161,7 +171,6 @@ function inicio() {
 <section class="heroi">
   <div class="limite heroi__grade">
     <div class="heroi__texto">
-      <p class="sobretitulo">Consultoria hoteleira desde ${SITE.fundacao}</p>
       <h1>Mais reservas diretas para hotéis e pousadas independentes</h1>
       <p class="heroi__lead">A Varanda ajuda empreendimentos de até 80 quartos a vender melhor, depender menos das agências online e organizar a operação. Diagnóstico em 15 dias e plano em linguagem simples.</p>
       <div class="heroi__acoes">
@@ -169,7 +178,7 @@ function inicio() {
         <a class="botao botao--contorno" href="${EVENTO.caminho}" data-evento="cta_evento_heroi">Encontro de 18 de março</a>
       </div>
     </div>
-    ${ilustracaoVaranda}
+    ${relatorio}
   </div>
 </section>
 
@@ -183,18 +192,15 @@ function inicio() {
 </section>
 
 <section class="secao">
-  <div class="limite">
+  <div class="limite indice">
     <div class="secao__cabeca">
-      <p class="sobretitulo">Serviços</p>
       <h2>Seis frentes para o hotel vender mais e gastar menos</h2>
       <p class="resumo-direto"><strong>Em resumo:</strong> ${esc(SITE.resumo)}</p>
     </div>
-    <ul class="cartoes">
+    <ul class="indice__lista">
       ${SERVICOS.map((s) => `
-      <li class="cartao">
-        ${icone(s.icone, 'cartao__icone')}
-        <h3><a href="/servicos#${s.id}">${esc(s.titulo)}</a></h3>
-        <p>${esc(s.resumo)}</p>
+      <li>
+        <a href="/servicos#${s.id}"><h3>${esc(s.titulo)}</h3><p>${esc(s.resumo)}</p>${icone('seta')}</a>
       </li>`).join('')}
     </ul>
   </div>
@@ -203,13 +209,12 @@ function inicio() {
 <section class="secao secao--areia">
   <div class="limite">
     <div class="secao__cabeca">
-      <p class="sobretitulo">Como trabalhamos</p>
       <h2>Do diagnóstico ao resultado, em três etapas</h2>
     </div>
     <ol class="etapas">
-      <li><h3>Diagnóstico</h3><p>Em 15 dias, analisamos tarifas, canais de venda, site, atendimento e avaliações. Você recebe um relatório com o que está custando dinheiro hoje.</p></li>
-      <li><h3>Plano</h3><p>Priorizamos as ações pelo retorno esperado e pelo esforço da equipe. Nada de planos de 80 páginas: são entre cinco e dez ações claras.</p></li>
-      <li><h3>Acompanhamento</h3><p>Durante pelo menos três meses, revisamos os números com você todo mês e ajustamos o que não funcionou.</p></li>
+      <li><span class="etapas__prazo">15 dias</span><h3>Diagnóstico</h3><p>Analisamos tarifas, canais de venda, site, atendimento e avaliações. Você recebe um relatório com o que está custando dinheiro hoje.</p></li>
+      <li><span class="etapas__prazo">5 a 10 ações</span><h3>Plano</h3><p>Priorizamos pelo retorno esperado e pelo esforço da equipe, em linguagem simples.</p></li>
+      <li><span class="etapas__prazo">3 meses ou mais</span><h3>Acompanhamento</h3><p>Revisamos os números com você todo mês e ajustamos o que não funcionou.</p></li>
     </ol>
   </div>
 </section>
@@ -217,7 +222,7 @@ function inicio() {
 <section class="secao">
   <div class="limite destaque-evento">
     <div>
-      <p class="sobretitulo">Evento gratuito · presencial e online</p>
+      <p class="sobretitulo">Evento gratuito, presencial e online</p>
       <h2>${esc(EVENTO.nome)}</h2>
       <p>${esc(EVENTO.dataExibicao)}, ${esc(EVENTO.horarioExibicao)}, no ${esc(local.nome)}, em ${esc(local.cidade)}. Com transmissão ao vivo para quem não puder ir.</p>
     </div>
@@ -244,19 +249,19 @@ function servicos() {
     corpo: `
 <section class="cabeca-pagina">
   <div class="limite">
-    <p class="sobretitulo">Serviços</p>
     <h1>Serviços de consultoria para hotéis e pousadas</h1>
     <p class="cabeca-pagina__lead">Cada serviço pode ser contratado separadamente ou em conjunto. Todos começam com um diagnóstico e terminam com números que você consegue acompanhar.</p>
     <nav class="sumario" aria-label="Serviços nesta página"><ul>${SERVICOS.map((s) => `<li><a href="#${s.id}">${esc(s.titulo)}</a></li>`).join('')}</ul></nav>
   </div>
 </section>
 <div class="limite servicos">
-  ${SERVICOS.map((s, i) => `
+  ${SERVICOS.map((s) => `
   <section class="servico" id="${s.id}" aria-labelledby="t-${s.id}">
-    <div class="servico__numero" aria-hidden="true">${String(i + 1).padStart(2, '0')}</div>
-    <div class="servico__corpo">
-      <h2 id="t-${s.id}">${icone(s.icone)} ${esc(s.titulo)}</h2>
+    <div>
+      <h2 id="t-${s.id}">${esc(s.titulo)}</h2>
       <p class="servico__resumo">${esc(s.resumo)}</p>
+    </div>
+    <div class="servico__corpo">
       <p>${esc(s.texto)}</p>
       <h3>O que entregamos</h3>
       <ul class="lista-check">${s.entregas.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
@@ -290,7 +295,6 @@ function sobre() {
     corpo: `
 <section class="cabeca-pagina">
   <div class="limite">
-    <p class="sobretitulo">Sobre nós</p>
     <h1>Consultoria hoteleira independente desde ${SITE.fundacao}</h1>
     <p class="cabeca-pagina__lead">${esc(SITE.resumo)}</p>
   </div>
@@ -309,7 +313,7 @@ function sobre() {
 </section>
 <section class="secao secao--areia">
   <div class="limite">
-    <div class="secao__cabeca"><p class="sobretitulo">Equipe</p><h2>Quem está por trás da Varanda</h2></div>
+    <div class="secao__cabeca"><h2>Quem está por trás da Varanda</h2></div>
     <ul class="equipe">
       ${EQUIPE.map((p) => `<li class="pessoa"><span class="pessoa__avatar" aria-hidden="true">${p.iniciais}</span><h3>${esc(p.nome)}</h3><p>${esc(p.cargo)} · ${esc(p.area)}</p></li>`).join('')}
     </ul>
@@ -335,14 +339,13 @@ function contato() {
     corpo: `
 <section class="cabeca-pagina">
   <div class="limite">
-    <p class="sobretitulo">Contato</p>
     <h1>Fale com a Varanda</h1>
     <p class="cabeca-pagina__lead">Conte um pouco sobre o seu hotel ou pousada. A primeira conversa é gratuita e respondemos em até dois dias úteis.</p>
   </div>
 </section>
 <section class="secao secao--sem-topo">
   <div class="limite contato__grade">
-    <form class="formulario" data-formulario="contato" data-ga4="generate_lead" data-meta="Lead" data-sucesso-titulo="Mensagem recebida, {nome}!" data-sucesso-texto="Respondemos em até dois dias úteis." novalidate>
+    <form class="formulario" data-formulario="contato" data-ga4="generate_lead" data-meta="Lead" data-sucesso-titulo="Mensagem recebida, {nome}" data-sucesso-texto="Respondemos em até dois dias úteis." novalidate>
       <div class="formulario__linha">
         <div class="campo"><label for="c-nome">Nome <span aria-hidden="true">*</span></label><input id="c-nome" name="nome" autocomplete="name" required></div>
         <div class="campo"><label for="c-email">E-mail <span aria-hidden="true">*</span></label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
@@ -436,7 +439,7 @@ function evento() {
 <section class="evento-heroi">
   <div class="limite evento-heroi__grade">
     <div>
-      <p class="sobretitulo sobretitulo--claro">Evento gratuito · presencial e online</p>
+      <p class="sobretitulo sobretitulo--claro">Evento gratuito, presencial e online</p>
       <h1>${esc(EVENTO.nome)}</h1>
       <p class="evento-heroi__lead">${esc(EVENTO.descricao)}</p>
       <a class="botao botao--claro" href="#inscricao" data-evento="cta_inscricao_topo">Quero me inscrever</a>
@@ -452,18 +455,18 @@ function evento() {
 
 <section class="secao">
   <div class="limite">
-    <div class="secao__cabeca"><p class="sobretitulo">Para quem é</p><h2>Por que participar</h2></div>
+    <div class="secao__cabeca"><h2>Por que participar</h2></div>
     <ul class="cartoes cartoes--tres">
-      <li class="cartao">${icone('grafico', 'cartao__icone')}<h3>Números reais do setor</h3><p>O que mudou nas reservas de hotéis independentes em 2026 e o que esperar para 2027.</p></li>
-      <li class="cartao">${icone('chave', 'cartao__icone')}<h3>Menos comissão</h3><p>Estratégias aplicáveis para aumentar as reservas diretas sem brigar com as agências online.</p></li>
-      <li class="cartao">${icone('pessoas', 'cartao__icone')}<h3>Troca entre donos</h3><p>Intervalo para networking com donos e gestores de hotéis e pousadas de todo o estado.</p></li>
+      <li class="cartao"><h3>Números reais do setor</h3><p>O que mudou nas reservas de hotéis independentes em 2026 e o que esperar para 2027.</p></li>
+      <li class="cartao"><h3>Menos comissão</h3><p>Estratégias aplicáveis para aumentar as reservas diretas sem brigar com as agências online.</p></li>
+      <li class="cartao"><h3>Troca entre donos</h3><p>Intervalo para networking com donos e gestores de hotéis e pousadas de todo o estado.</p></li>
     </ul>
   </div>
 </section>
 
 <section class="secao secao--areia">
   <div class="limite programacao">
-    <div class="secao__cabeca"><p class="sobretitulo">Programação</p><h2>Quatro horas, sem enrolação</h2></div>
+    <div class="secao__cabeca"><h2>Uma tarde, das 14h às 18h</h2></div>
     <ol class="agenda">
       ${EVENTO.programacao.map((p) => `<li><time>${p.hora}</time><div><strong>${esc(p.titulo)}</strong>${p.quem ? `<span>${esc(p.quem)}</span>` : ''}</div></li>`).join('')}
     </ol>
@@ -473,12 +476,11 @@ function evento() {
 <section class="secao" id="inscricao" aria-labelledby="t-inscricao">
   <div class="limite inscricao__grade">
     <div>
-      <p class="sobretitulo">Inscrição</p>
       <h2 id="t-inscricao">Garanta sua vaga</h2>
       <p>São ${EVENTO.vagasPresenciais} vagas presenciais. A transmissão online não tem limite. Você recebe a confirmação por e-mail e um lembrete na véspera.</p>
       <ul class="lista-check"><li>Participação gratuita</li><li>Gravação enviada a todos os inscritos</li><li>Certificado de participação</li></ul>
     </div>
-    <form class="formulario formulario--cartao" data-formulario="evento" data-ga4="sign_up" data-meta="CompleteRegistration" data-sucesso-titulo="Inscrição confirmada, {nome}!" data-sucesso-texto="Enviamos os detalhes para {email}." novalidate>
+    <form class="formulario formulario--cartao" data-formulario="evento" data-ga4="sign_up" data-meta="CompleteRegistration" data-sucesso-titulo="Inscrição confirmada, {nome}" data-sucesso-texto="Enviamos os detalhes para {email}." novalidate>
       <div class="campo"><label for="e-nome">Nome completo <span aria-hidden="true">*</span></label><input id="e-nome" name="nome" autocomplete="name" required></div>
       <div class="formulario__linha">
         <div class="campo"><label for="e-email">E-mail <span aria-hidden="true">*</span></label><input id="e-email" name="email" type="email" autocomplete="email" required></div>

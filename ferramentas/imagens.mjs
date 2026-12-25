@@ -20,11 +20,11 @@ const ARTES = [
   { arquivo: 'evento-1x1.png', tipo: 'evento', width: 1200, height: 1200 },
 ];
 
-const nav = await abrirNavegador({ pasta: path.join(RAIZ, 'src', 'imagens'), portaSite: 8791, portaDepuracao: 9341 });
+const nav = await abrirNavegador({ pasta: path.join(RAIZ, 'src'), portaSite: 8791, portaDepuracao: 9341 });
 try {
   for (const a of ARTES) {
     await nav.tamanho({ width: a.width, height: a.height });
-    await nav.navegar(`/arte.html?tipo=${a.tipo}`);
+    await nav.navegar(`/imagens/arte.html?tipo=${a.tipo}`);
     const { buffer } = await nav.capturar({ width: a.width, alturaFixa: a.height, paginaInteira: false });
     writeFileSync(path.join(SAIDA, a.arquivo), buffer);
     console.log(`  ✓ img/${a.arquivo} (${a.width}×${a.height})`);

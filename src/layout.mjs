@@ -34,7 +34,7 @@ const ICONES = {
 };
 
 export const icone = (nome, classe = 'icone') =>
-  `<svg class="${classe}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES[nome]}</svg>`;
+  `<svg class="${classe}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES[nome]}</svg>`;
 
 export const marca = `<svg class="marca__simbolo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1e3a33"/><path d="M9 25V15.5a7 7 0 0 1 14 0V25" fill="none" stroke="#f3ece0" stroke-width="2.6"/><path d="M5.5 25h21" stroke="#d9774b" stroke-width="2.6" stroke-linecap="round"/></svg>`;
 
@@ -140,7 +140,6 @@ export function faq({ itens, caminho, titulo = 'Perguntas frequentes', intro = '
   const html = `
 <section class="faq" id="perguntas-frequentes" aria-labelledby="faq-titulo">
   <div class="faq__cabeca">
-    <p class="sobretitulo">FAQ</p>
     <h2 id="faq-titulo">${esc(titulo)}</h2>
     ${intro ? `<p>${esc(intro)}</p>` : ''}
   </div>
@@ -267,6 +266,7 @@ ${pagina.noindex ? '<meta name="robots" content="noindex, follow">' : `<link rel
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fontes/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
 ${blocos.map(blocoJsonLd).join('\n')}
 <script type="application/json" id="dados-bastidores">${jsonSeguro({ checklist, urlPublica: url(pagina.caminho) }).replace(/\n\s*/g, '')}</script>

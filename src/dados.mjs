@@ -82,7 +82,7 @@ export const SERVICOS = [
   {
     id: 'treinamento-de-equipe',
     titulo: 'Treinamento de equipe',
-    resumo: 'Recepção que vende e encanta o hóspede.',
+    resumo: 'Recepção que responde rápido e sabe vender.',
     texto:
       'Treinamentos curtos e práticos para recepção e reservas: como responder pedidos de orçamento, como oferecer upgrades e como lidar com avaliações negativas nas plataformas.',
     entregas: ['Oficinas presenciais ou online', 'Manual de atendimento do hotel', 'Acompanhamento por 60 dias'],
